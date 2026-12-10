@@ -78,11 +78,11 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 <section class="band"><div class="wrap hero">
   <div>
     <h1>ME360 - Electromechanical Design</h1>
-    <p class="lede">Project entries from ME 360 Electromechanical Design at Boston University: analysis, simulation, CAD and physical prototypes, each with the reasoning behind the design decisions.</p>
+    <p class="lede">Project entries from ME360 Electromechanical Design at Boston University: analysis, simulation, CAD and physical prototypes, each with the reasoning behind the design decisions.</p>
     <div class="tb">
       <div><span>Name</span>Ishaan Jain</div>
       <div><span>Program</span>BS Mechanical Engineering, 2028</div>
-      <div><span>Course</span>ME 360, section A2</div>
+      <div><span>Course</span>ME360, section A2</div>
       <div><span>Term</span>Fall 2026</div>
       <div><span>Team</span>A2-07 "One"</div>
       <div><span>Tools</span>SolidWorks Motion, Arduino</div>
@@ -153,11 +153,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 <section class="band entry" id="cartesian"><div class="wrap">
   <div class="ehead"><span class="no">Entry 2</span><h2>Cartesian motion system: a liquid transporter</h2><span class="meta">Assignment 1, Sep–Oct 2026<br>Team A2-07 "One"</span></div>
-  <p class="brief">A three-degree-of-freedom liquid transporter modelled on a medical-lab aspirator. It moves a syringe needle over a 96-well plate and draws and dispenses liquid between wells. In that kind of job, accuracy matters and the liquid can't be contaminated. The frame uses aluminium extrusion as both structure and linear guide, driven by stepper motors with belts and pulleys, plus custom 3D-printed mounts and gussets.</p>
+  <p class="brief">A three-degree-of-freedom liquid transporter modeled on a medical-lab aspirator. It moves a syringe needle over a 96-well plate and draws and dispenses liquid between wells. In that kind of job, accuracy matters and the liquid can't be contaminated. The frame uses aluminum extrusion as both structure and linear guide, driven by stepper motors with belts and pulleys, plus custom 3D-printed mounts and gussets.</p>
   <div class="kpis">
     <div><b>3 DOF</b><span>Vertical gantry, horizontal carriage, syringe plunger</span></div>
     <div><b>96-well</b><span>Plate held in a fixed, printed holder</span></div>
-    <div><b>Mounts and carriages</b><span>My design responsibility (Onshape)</span></div>
+    <div><b>Mounts and carriages</b><span>My part: designed the mounts in Onshape, worked on the carriages</span></div>
     <div><b>Worked as intended</b><span>Demo day, Oct 22</span></div>
   </div>
 
@@ -200,7 +200,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <p>The extrusions were cut to length beforehand and screw into printed mounts and gussets, so the machine goes together quickly.</p>
     </div>
     <div class="g2">
-      <div style="grid-column:1/-1"><button class="shot" data-full="img/a1-stage1.jpg"><img src="img/a1-stage1.jpg" alt="First linear stage: aluminium extrusion with a printed stepper mount, idler pulley mount, belt and carriage" loading="lazy"></button><p class="lab">Starting point: a single linear stage</p></div>
+      <div style="grid-column:1/-1"><button class="shot" data-full="img/a1-stage1.jpg"><img src="img/a1-stage1.jpg" alt="First linear stage: aluminum extrusion with a printed stepper mount, idler pulley mount, belt and carriage" loading="lazy"></button><p class="lab">Starting point: a single linear stage</p></div>
       <div><button class="shot" data-full="img/a1-v1side.jpg"><img src="img/a1-v1side.jpg" alt="First full build with green end effector and pink mounts, well plate loose on the base" loading="lazy"></button><p class="lab">First full build: well plate loose on the base</p></div>
       <div><button class="shot" data-full="img/a1-v1top.jpg"><img src="img/a1-v1top.jpg" alt="First full build seen from above" loading="lazy"></button><p class="lab">First build, top view</p></div>
       <div><button class="shot" data-full="img/a1-final.jpg"><img src="img/a1-final.jpg" alt="Final machine with top rail, blue plate holder and syringe over the plate" loading="lazy"></button><p class="lab">Final: plate holder and reworked mounts</p></div>
@@ -237,8 +237,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="kpis">
     <div><b>20 ft ISO</b><span>Container, 6000 × 2600 mm side profile</span></div>
     <div><b>2600 mm</b><span>Door length (100 mm thick)</span></div>
-    <div><b>1770 / 2100 mm</b><span>Link 1 / Link 2, centre to centre</span></div>
-    <div><b>Four-bar</b><span>Pivots found by drawing the start and finish positions</span></div>
+    <div><b>1770 / 2100 mm</b><span>Link 1 / Link 2, center to center</span></div>
+    <div><b>Four-bar linkage</b><span>Container, two links and the door; pivots found by drawing</span></div>
   </div>
 
   <div class="stage">
@@ -247,26 +247,26 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <p>Each link swings in a circle around its pivot, so the end of a link is always the same distance from its pivot. For each end of the door, I drew both positions in Math Illustrations, connected them, and drew the line of points that sit the same distance from both. Any pivot on that line works, so I put each pivot where its line meets the container's side wall: <strong>N</strong> on the front edge and <strong>O</strong> on the top edge. Measuring from each pivot to its end of the door gave the two link lengths.</p>
       <p>Because this method only uses the start and finish positions, I rebuilt the mechanism with the pivots fixed and the links at constant length to check that it actually moves smoothly between the two.</p>
     </div>
-    <figure><button class="shot" data-full="img/mech-mi.jpg"><img src="img/mech-mi.jpg" alt="Math Illustrations construction: container rectangle, closed and open door positions, ground pivots N and O, and link dimensions 17.68 and 21.01" loading="lazy"></button><figcaption>Completed mechanism in Math Illustrations, with ground pivots N and O and link lengths</figcaption></figure>
+    <figure><button class="shot" data-full="img/mech-mi.jpg"><img src="img/mech-mi.jpg" alt="Math Illustrations construction: container rectangle, closed and open door positions, ground pivots N and O, and link dimensions 17.68 and 21.01" loading="lazy"></button><figcaption>Completed mechanism in Math Illustrations, with fixed pivots N and O and the link lengths</figcaption></figure>
   </div>
 
   <div class="stage">
-    <div><h3><small>Geometry</small>From units to millimetres</h3>
+    <div><h3><small>Geometry</small>From units to millimeters</h3>
       <div class="scroll"><table>
-        <thead><tr><th>Element</th><th class="n">Synthesis (units)</th><th class="n">CAD (mm)</th></tr></thead>
+        <thead><tr><th>Element</th><th class="n">Drawing (units)</th><th class="n">CAD (mm)</th></tr></thead>
         <tbody>
-          <tr><td>Ground pivot N (Link 1)</td><td class="n">(0, 17.65)</td><td class="n">835 below top front corner</td></tr>
-          <tr><td>Ground pivot O (Link 2)</td><td class="n">(20.012, 26)</td><td class="n">2001 back along top edge</td></tr>
+          <tr><td>Fixed pivot N (Link 1)</td><td class="n">(0, 17.65)</td><td class="n">835 below top front corner</td></tr>
+          <tr><td>Fixed pivot O (Link 2)</td><td class="n">(20.012, 26)</td><td class="n">2001 back along top edge</td></tr>
           <tr><td>Link 1, N to door lower end</td><td class="n">17.68</td><td class="n">1770 (from 1768)</td></tr>
           <tr><td>Link 2, O to door upper end</td><td class="n">21.01</td><td class="n">2100 (from 2101)</td></tr>
           <tr><td>Door, between moving pivots</td><td class="n">26</td><td class="n">2600</td></tr>
           <tr><td>Link section</td><td class="n">–</td><td class="n">100 × 20</td></tr>
         </tbody>
       </table></div>
-      <p style="margin-top:12px">Both links have rounded ends with pivot holes. The door's pivot circles run along the centre of its 100 mm thickness. I rounded the link lengths to the nearest 10 mm to simplify the model.</p>
+      <p style="margin-top:12px">Both links have rounded ends with pivot holes. The door's pivot circles run along the center of its 100 mm thickness. I rounded the link lengths to the nearest 10 mm to simplify the model.</p>
     </div>
     <div><h3><small>CAD</small>SolidWorks four-bar assembly</h3>
-      <p>The container is the fixed link. Concentric mates form the four pivots, and distance mates locate N and O on the side wall. The door is the coupler, so the whole assembly has one degree of freedom and is driven by dragging the door.</p>
+      <p>The container stays fixed, the two links swing on pins at N and O, and the door connects their free ends. That leaves the assembly free to move in only one way, so dragging the door moves the whole linkage.</p>
       <video controls muted loop playsinline preload="metadata" poster="img/mech-3.5.jpg" src="media/container-linkage.mp4" style="width:100%;border:1px solid var(--rule);background:#fff"></video>
       <p style="font-size:13px;color:var(--mute);margin-top:8px">Door moving between the closed and open positions</p>
     </div>
@@ -279,10 +279,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   <div class="stage">
     <div><h3><small>Iteration</small>Getting it to move</h3>
-      <p>My first Math Illustrations model fixed the door's endpoints to coordinates, which locked the mechanism in place. Replacing them with movable endpoints, while keeping the ground pivots fixed and the link lengths constant, turned it into a working linkage that moved between both positions. In SolidWorks I adjusted the mates until I could operate the full four-bar by hand.</p>
+      <p>My first Math Illustrations model fixed the door's endpoints to coordinates, which locked the mechanism in place. Replacing them with movable endpoints, while keeping the pivots fixed and the link lengths constant, turned it into a working linkage that moved between both positions. In SolidWorks I adjusted the assembly constraints until I could move the full linkage by hand.</p>
     </div>
     <div><h3><small>Deviation</small>Open position is not quite flat</h3>
-      <p>In the CAD model the fully open door sits a few degrees off horizontal (about 3° by visual estimate), where the drawing puts it exactly level on the roof. Possible contributors include rounding the link lengths, small differences between the theoretical and CAD pivot locations, and placing the door's pivots at the centre of its thickness rather than exactly matching the 2D geometry. The mechanism still demonstrates the intended opening and closing motion.</p>
+      <p>In the CAD model the fully open door sits a few degrees off horizontal (about 3° by visual estimate), where the drawing puts it exactly level on the roof. Possible contributors include rounding the link lengths, small differences between the theoretical and CAD pivot locations, and placing the door's pivots at the center of its thickness rather than exactly matching the 2D geometry. The mechanism still demonstrates the intended opening and closing motion.</p>
     </div>
   </div>
   <div class="stage">
@@ -296,7 +296,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </div></section>
 
 <section class="band entry" id="motor-speed-control"><div class="wrap">
-  <div class="ehead"><span class="no">Entry 4</span><h2>Motor speed control: moving a free-standing bar without tipping it</h2><span class="meta">Assignment 2, Nov–Dec 2026<br>Individual component</span></div>
+  <div class="ehead"><span class="no">Entry 4</span><h2>Motor speed control: moving a free-standing bar without tipping it</h2><span class="meta">Assignment 2, Nov–Dec 2026<br>Individual and team</span></div>
   <p class="brief">A 1 ft, 1 × 1 in 8020 aluminum bar stands unrestrained on a horizontal platform. The platform has to carry it 5–10 ft and back, stop to stop, in the shortest time possible, and the bar can't tip. No glue, fasteners or side supports are allowed. I derived the tipping limit by hand, checked it in a SolidWorks Motion model, designed a four-wheel cart and wheel size around a 240 rpm motor, and found the fastest velocity profile that stays stable.</p>
   <div class="kpis">
     <div><b>32.185 in/s²</b><span>Theoretical tipping acceleration (0.8175 m/s²)</span></div>
@@ -315,8 +315,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   <div class="stage">
     <div><h3><small>Stage 2</small>Simplified SolidWorks assembly</h3>
-      <p>The assembly has three parts: a fixed floor, a 14 × 8 × 0.25 in platform constrained to horizontal motion, and the 1 × 1 × 12 in bar. I attached the bar with mates instead of contact forces to keep the model fast and numerically stable. Two coincident mates (8 and 10) on the front and rear edges of the bar report the reaction forces I used to detect tipping.</p>
-      <p>The Gruebler count shows 1 DOF and no redundant constraints, so the model isn't over-constrained.</p>
+      <p>The assembly has three parts: a fixed floor, a 14 × 8 × 0.25 in platform constrained to horizontal motion, and the 1 × 1 × 12 in bar. I attached the bar with mates instead of contact forces to keep the model fast and numerically stable. I measured the support force under the front and rear edges of the bar to detect tipping.</p>
+      <p>A degrees-of-freedom check confirms the platform can only slide back and forth, with nothing over-constrained.</p>
     </div>
     <figure><button class="shot" data-full="img/s2-cad.jpg"><img src="img/s2-cad.jpg" alt="SolidWorks assembly of the floor, platform and bar, with the degrees-of-freedom dialog showing 1 DOF" loading="lazy"></button><figcaption>Simplified assembly and DOF check</figcaption></figure>
   </div>
@@ -350,14 +350,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="stage">
     <div><h3><small>Stage 4</small>Concepts: three wheels or four</h3>
       <p>I sketched a three-wheel and a four-wheel cart around the same Ø 4.946 in wheels. The three-wheel cart has fewer parts and is simpler to build, but its support is asymmetric, it has less lateral stability, and it's sensitive to where the load sits.</p>
-      <p>I chose <strong>four wheels</strong> for the wider, symmetric footprint, with the extrusion centred on the platform to spread the weight evenly. The trade-off is that it needs good wheel alignment and has more components.</p>
+      <p>I chose <strong>four wheels</strong> for the wider, symmetric footprint, with the bar centered on the platform to spread the weight evenly. The trade-off is that it needs good wheel alignment and has more components.</p>
     </div>
     <figure><button class="shot" data-full="img/s4-sketches.jpg"><img src="img/s4-sketches.jpg" alt="Hand sketches comparing a four-wheel and a three-wheel cart, with side, top and front views of the selected design" loading="lazy"></button><figcaption>Concept sketches and selected layout: 14 × 8 in platform, 9 in wheelbase</figcaption></figure>
   </div>
 
   <div class="stage">
     <div><h3><small>Stage 4</small>Four-wheel cart driven by a rotary motor</h3>
-      <p>I added four wheels to the Stage 2 assembly: tangent mates to the floor, 1:1 gear mates so all wheels turn together, and a rack-and-pinion mate linking wheel rotation to the cart's travel. A rotary motor on one wheel replaced the linear motor.</p>
+      <p>I added four wheels to the Stage 2 assembly, kept them touching the floor, linked them so they all turn together, and tied their rotation to the cart's travel. A rotary motor on one wheel replaced the linear motor.</p>
       <div class="scroll"><table class="stack">
         <thead><tr><th>Check run (2 s ramp)</th><th class="n">Value</th></tr></thead>
         <tbody>
@@ -367,7 +367,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
           <tr><td>Front / rear reaction</td><td class="n">0.303 / 0.868 lbf</td></tr>
         </tbody>
       </table></div>
-      <p style="margin-top:12px">Both reactions stayed positive, which confirms the rotary drive moves the cart and keeps the bar stable. Bushings absorb the redundant wheel constraints, so these reactions are estimates.</p>
+      <p style="margin-top:12px">Both support forces stayed positive, which confirms the rotary drive moves the cart and keeps the bar stable. Linking four wheels over-constrains the model slightly, so these forces are estimates.</p>
     </div>
     <figure>
       <button class="shot" data-full="img/s4-cad.jpg"><img src="img/s4-cad.jpg" alt="SolidWorks four-wheel cart assembly on the floor with the motion study timeline" loading="lazy"></button>
@@ -446,7 +446,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <ul style="margin:0;padding-left:20px;max-width:60ch"><li>My simulation predicted the bar would stay upright with a 30 in/s² acceleration and a 60 in/s peak speed, but the real cart only stayed stable with the acceleration lowered to 0.5 m/s² (about 19.7 in/s²).</li><li>The gap is probably due to several factors the model leaves out: the real acceleration isn't the clean, constant value in the model; the belt can slip; the floor isn't perfectly even; and the printed wheels aren't perfectly round.</li></ul>
     </div>
     <div><h3><small>Future work</small>What I'd do next</h3>
-      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>Add the real-world effects to the model (belt slip, wheel runout, a realistic acceleration profile) so it predicts a safe speed closer to what worked.</li><li>Smooth the velocity profile and tune the controller so the cart can run faster without tipping the bar.</li></ul>
+      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>Add the real-world effects to the model (belt slip, wheel runout, a realistic acceleration profile) so it predicts a safe acceleration closer to what worked.</li><li>Smooth the velocity profile and tune the controller so the cart can run faster without tipping the bar.</li></ul>
     </div>
   </div>
 </div></section>
@@ -464,9 +464,9 @@ dialog button{margin-top:8px;font:600 15px Inter;background:#fff;color:#111;bord
 </style>
 <section class="band entry" id="about"><div class="wrap about">
   <div><h2>About</h2><p>I'm a mechanical engineering student at Boston University, focused on aerospace, UAVs and autonomous systems. I'm interested in mechanical design and CAD, and in turning analysis into hardware that works.</p></div>
-  <div><p>Sources: all figures, calculations and simulation results are my own work from the ME 360 assignments listed.</p></div>
+  <div><p>Sources: all figures, calculations and simulation results are my own work from the ME360 assignments listed.</p></div>
 </div></section>
-<footer class="band" style="padding-block:20px"><div class="wrap">Ishaan Jain · ME 360 Electromechanical Design · Boston University · Fall 2026</div></footer>
+<footer class="band" style="padding-block:20px"><div class="wrap">Ishaan Jain · ME360 Electromechanical Design · Boston University · Fall 2026</div></footer>
 
 <dialog id="lb"><img id="lbi" alt=""><div><button id="lbc">Close</button></div></dialog>
 
