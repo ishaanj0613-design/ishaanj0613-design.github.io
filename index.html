@@ -425,7 +425,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="stage">
     <div><h3><small>Team component</small>Prototype and class trials</h3>
       <p>Our team built a four-wheel cart: a plywood chassis with 3D-printed wheels and axle supports. A 12 V DC gear motor drives the rear axle through a timing belt, and an Arduino UNO with a motor driver board runs the proportional speed control that sets the velocity profile.</p>
-      <p><strong>Result:</strong> the cart completed the out-and-back run successfully with the bar standing at the end. To keep the bar stable on the real cart, we had to cap its speed at 0.5 m/s (about 19.7 in/s), about a third of the 60 in/s peak in my motion model.</p>
+      <p><strong>Result:</strong> the cart completed the out-and-back run successfully with the bar standing at the end. To keep the bar stable on the real cart, we had to lower the acceleration to 0.5 m/s² (about 19.7 in/s²), about two-thirds of the 30 in/s² used in my motion model.</p>
       <p style="margin-top:12px"><strong>Layout:</strong> the concept put the motor and belt drive at one axle and the Arduino and motor driver along the chassis, with the bar standing near the middle of an 11.75 × 5 in base.</p>
       <div class="g2" style="margin-top:10px">
         <div><button class="shot" data-full="img/cart-sketch.jpg"><img src="img/cart-sketch.jpg" alt="Hand-drawn isometric and top views of the cart: wheels, wheel brackets, rods, motor, pulley, motor driver and Arduino labelled" loading="lazy"></button><p class="lab">Team concept sketch: isometric and top views (drawn by a teammate)</p></div>
@@ -443,7 +443,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   </div>
   <div class="stage">
     <div><h3><small>Evaluation</small>What I learned and what didn't go to plan</h3>
-      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>My simulation predicted the bar would stay upright with a 30 in/s² acceleration and a 60 in/s peak speed, but the real cart only stayed stable with its speed capped at 0.5 m/s (about 19.7 in/s).</li><li>The gap is probably due to several factors the model leaves out: the real acceleration isn't the clean, constant value in the model; the belt can slip; the floor isn't perfectly even; and the printed wheels aren't perfectly round.</li></ul>
+      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>My simulation predicted the bar would stay upright with a 30 in/s² acceleration and a 60 in/s peak speed, but the real cart only stayed stable with the acceleration lowered to 0.5 m/s² (about 19.7 in/s²).</li><li>The gap is probably due to several factors the model leaves out: the real acceleration isn't the clean, constant value in the model; the belt can slip; the floor isn't perfectly even; and the printed wheels aren't perfectly round.</li></ul>
     </div>
     <div><h3><small>Future work</small>What I'd do next</h3>
       <ul style="margin:0;padding-left:20px;max-width:60ch"><li>Add the real-world effects to the model (belt slip, wheel runout, a realistic acceleration profile) so it predicts a safe speed closer to what worked.</li><li>Smooth the velocity profile and tune the controller so the cart can run faster without tipping the bar.</li></ul>
