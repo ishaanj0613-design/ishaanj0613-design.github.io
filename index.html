@@ -57,7 +57,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .hero .lede{font-size:17px;color:var(--mute);max-width:46ch;margin:16px 0 24px}
 .tb{border:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px;background:var(--paper)}
 .tb div{padding:8px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.tb div:nth-child(2n){border-right:0}.tb div:nth-last-child(-n+2){border-bottom:0}
+.tb div:nth-child(2n){border-right:0}.tb div:last-child{border-bottom:0}
 .tb span{display:block;color:var(--mute);font-size:13px}
 .idx{display:grid;gap:10px;align-content:center}
 .idx a{display:block;background:var(--paper);border:1.5px solid var(--ink);padding:16px 18px;color:var(--ink);text-decoration:none}
@@ -84,8 +84,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
       <div><span>Program</span>BS Mechanical Engineering, 2028</div>
       <div><span>Course</span>ME360, section A2</div>
       <div><span>Term</span>Fall 2026</div>
-      <div><span>Team</span>A2-07 "One"</div>
-      <div><span>Tools</span>SolidWorks Motion, Arduino</div>
+      <div style="grid-column:1/-1;border-right:0"><span>Team</span>A2-07 "One"</div>
     </div>
   </div>
   <nav class="idx" aria-label="Entries">
