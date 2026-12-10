@@ -402,7 +402,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="stage">
     <div><h3><small>Team component</small>Prototype and class trials</h3>
       <p>Our team built a four-wheel cart: a plywood chassis with 3D-printed wheels and axle supports. A 12 V DC gear motor drives the rear axle through a timing belt, and an Arduino UNO with a motor driver board runs the proportional speed control that sets the velocity profile.</p>
-      <p><strong>Result:</strong> the cart completed the out-and-back run successfully with the bar standing at the end. To keep the bar stable on the real cart, we had to lower the acceleration to 0.5 m/s² (about 19.7 in/s²), well below the 30 in/s² used in my motion model.</p>
+      <p><strong>Result:</strong> the cart completed the out-and-back run successfully with the bar standing at the end. To keep the bar stable on the real cart, we had to cap its speed at 0.5 m/s (about 19.7 in/s), about a third of the 60 in/s peak in my motion model.</p>
       <p style="margin-top:12px"><strong>Layout:</strong> the concept put the motor and belt drive at one axle and the Arduino and motor driver along the chassis, with the bar standing near the middle of an 11.75 × 5 in base.</p>
       <div class="g2" style="margin-top:10px">
         <div><button class="shot" data-full="img/cart-sketch.jpg"><img src="img/cart-sketch.jpg" alt="Hand-drawn isometric and top views of the cart: wheels, wheel brackets, rods, motor, pulley, motor driver and Arduino labelled" loading="lazy"></button><p class="lab">Team concept sketch: isometric and top views (drawn by a teammate)</p></div>
@@ -433,7 +433,7 @@ dialog button{margin-top:8px;font:600 15px Inter;background:#fff;color:#111;bord
 </style>
 <section class="band entry" id="about"><div class="wrap about">
   <div><h2>About</h2><p>I'm a mechanical engineering student at Boston University, focused on aerospace, UAVs and autonomous systems. I'm interested in mechanical design and CAD, and in turning analysis into hardware that works.</p></div>
-  <div><p>Sources: all figures, calculations and simulation results are my own work from the ME 360 assignments listed. Bar geometry is from the 8020 1010 profile specification.</p></div>
+  <div><p>Sources: all figures, calculations and simulation results are my own work from the ME 360 assignments listed.</p></div>
 </div></section>
 <footer class="band" style="padding-block:20px"><div class="wrap">Ishaan Jain · ME 360 Electromechanical Design · Boston University · Fall 2026</div></footer>
 
