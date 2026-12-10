@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ishaan Jain Design Portfolio</title>
+<meta name="claude:search" content="An engineering design portfolio website for a mechanical engineering student's electromechanical design course. It presents project entries with derivations, SolidWorks motion-study plots, CAD screenshots and concept sketches, laid out like an engineering drawing sheet with a title block and ruled tables. Also called a design portfolio, project portfolio or engineering portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, quiet, confident; an engineer's record, not a sales page
+   IDEA: an engineering drawing sheet: title block, ruled tables, dimensioned plots
+   PICTURE: the velocity profile of the record run, drawn large with its dimensions
+   COLOUR and TYPE: drafting white, graphite ink, one drafting blue; Archivo + Inter
+   LAYOUT: sheet header, result band with the profile, then entries as numbered sheets */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#121417);--paper:light-dark(#ffffff,#1a1d21);--ink:light-dark(#16181b,#e8e9eb);--mute:light-dark(#5d636b,#9aa1aa);--rule:light-dark(#d5d7da,#2f343a);--blue:light-dark(#1d4ed8,#7aa2ff);--blue-soft:light-dark(#e6edfd,#1d2740)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.top b{font-family:Archivo;font-size:17px;margin-right:auto}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover,.top nav a:focus-visible{background:var(--blue-soft);color:var(--blue)}
+@media(max-width:900px){.top{position:static}}
+</style>
+<header class="top"><div class="wrap">
+  <b>Ishaan Jain</b>
+  <nav aria-label="Sections">
+    <a href="#plotter">Plotter</a>
+    <a href="#cartesian">Cartesian motion system</a>
+    <a href="#mechanisms">Mechanisms</a>
+    <a href="#motor-speed-control">Motor speed control</a>
+    <a href="#about">About</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero .lede{font-size:17px;color:var(--mute);max-width:46ch;margin:16px 0 24px}
+.tb{border:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px;background:var(--paper)}
+.tb div{padding:8px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tb div:nth-child(2n){border-right:0}.tb div:nth-last-child(-n+2){border-bottom:0}
+.tb span{display:block;color:var(--mute);font-size:13px}
+.idx{display:grid;gap:10px;align-content:center}
+.idx a{display:block;background:var(--paper);border:1.5px solid var(--ink);padding:16px 18px;color:var(--ink);text-decoration:none}
+.idx a:hover,.idx a:focus-visible{border-color:var(--blue);background:var(--blue-soft)}
+.idx span{font-size:13px;color:var(--blue);font-weight:600}
+.idx b{display:block;font-family:Archivo;font-size:22px;margin:2px 0 4px}
+.idx em{font-style:normal;font-size:14px;color:var(--mute)}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);padding:18px 18px 12px;display:flex;flex-direction:column}
+.sheet .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.sheet .big{font-family:Archivo;font-weight:800;font-size:clamp(40px,6vw,64px);line-height:1;color:var(--blue);white-space:nowrap}
+.sheet .cap{font-size:14px;color:var(--mute)}
+.sheet .fig{flex:1;min-height:280px;margin-top:8px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--blue);vertical-align:middle;margin-right:6px}
+.legend i.d{border-top:2px dashed var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>ME360 - Electromechanical Design</h1>
+    <p class="lede">Project entries from ME 360 Electromechanical Design at Boston University: analysis, simulation, CAD and physical prototypes, each with the reasoning behind the design decisions.</p>
+    <div class="tb">
+      <div><span>Name</span>Ishaan Jain</div>
+      <div><span>Program</span>BS Mechanical Engineering, 2028</div>
+      <div><span>Course</span>ME 360, section A2</div>
+      <div><span>Term</span>Fall 2026</div>
+      <div><span>Team</span>A2-07 "One"</div>
+      <div><span>Tools</span>SolidWorks Motion, Arduino</div>
+    </div>
+  </div>
+  <nav class="idx" aria-label="Entries">
+    <a href="#plotter"><span>Entry 1</span><b>Plotter exercise</b><em>Hand-written G-code drives a three-axis pen plotter.</em></a>
+    <a href="#cartesian"><span>Entry 2</span><b>Cartesian motion system</b><em>3-DOF liquid transporter, team build.</em></a>
+    <a href="#mechanisms"><span>Entry 3</span><b>Mechanisms</b><em>Shipping-container door linkage.</em></a>
+    <a href="#motor-speed-control"><span>Entry 4</span><b>Motor speed control</b><em>Tipping analysis, motion simulation, wheel sizing. Simulated record 8.00 s.</em></a>
+  </nav>
+</div></section>
+
+<style>
+.entry{border-top:1.5px solid var(--ink)}
+.ehead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 20px;align-items:baseline;margin-bottom:24px}
+.ehead .no{font-family:Archivo;font-weight:800;font-size:15px;border:1.5px solid var(--ink);padding:4px 10px}
+.ehead h2{font-size:clamp(28px,4vw,40px)}
+.ehead .meta{font-size:14px;color:var(--mute);text-align:right}
+.brief{font-size:17px;max-width:68ch;margin:0 0 28px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper);margin-bottom:40px}
+.kpis div{padding:14px 16px;border-right:1px solid var(--rule)}.kpis div:last-child{border-right:0}
+.kpis b{display:block;font-family:Archivo;font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
+.kpis span{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(2){border-right:0}.kpis div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.ehead{grid-template-columns:auto minmax(0,1fr)}.ehead .meta{grid-column:1/-1;text-align:left}}
+.stage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,3vw,44px);padding:32px 0;border-top:1px solid var(--rule)}
+.stage h3{font-size:22px;margin-bottom:10px}
+.stage h3 small{display:block;font:500 13px Inter;color:var(--blue);margin-bottom:6px}
+.stage p{margin:0 0 12px;max-width:62ch}
+.stage figure{margin:0}
+.stage figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.shot{background:#fff;border:1px solid var(--rule);cursor:zoom-in;padding:0;width:100%;display:block}
+.shot:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.g3 figure{margin:0}.g3 figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:600px){.g3{grid-template-columns:minmax(0,1fr)}}
+.g2 .lab{font-size:12px;color:var(--mute);margin:4px 0 0}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--paper)}
+th,td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:left}
+th{font-weight:600;border-bottom:1.5px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--blue-soft);border-left:3px solid var(--blue);padding:14px 16px;margin-top:8px;font-size:15px}
+.pending{border:1.5px dashed var(--rule);background:var(--paper);padding:22px;color:var(--mute);max-width:68ch}
+.pending b{color:var(--ink)}
+</style>
+
+<section class="band entry" id="plotter"><div class="wrap">
+  <div class="ehead"><span class="no">Entry 1</span><h2>Plotter exercise: first moves with G-code</h2><span class="meta">Early semester, Sep 2026<br>In-class exercise</span></div>
+  <p class="brief">The first hands-on exercise of the course, and an introduction to how most computer-controlled machines, from 3D printers to CNC mills, are told where to move. We fitted a pen to a three-axis Cartesian machine, wrote G-code by hand, and sent it from Repetier Host to draw a square with an X through it.</p>
+  <div class="stage" style="border-top:0;padding-top:0">
+    <div><h3><small>What we did</small>Programming motion in three axes</h3>
+      <p>G-code is a plain-text list of commands: move to this X, Y, Z position at this speed. We used the X and Y axes to trace the drawing and the Z axis to lift the pen between strokes and lower it onto the paper.</p>
+      <p>We wrote the moves for the four sides of the square and its two diagonals, then sent the program to the machine's controller from Repetier Host, the same software used to drive 3D printers.</p>
+      <p>The result: a square with both diagonals drawn corner to corner.</p>
+    </div>
+    <figure><button class="shot" data-full="img/plotter.jpg"><img src="img/plotter.jpg" alt="Three-axis plotter with a pen carriage above a clipped sheet of paper showing a square with an X drawn through it" loading="lazy"></button><figcaption>The finished drawing on the plotter bed</figcaption></figure>
+  </div>
+  <div class="pending" style="margin-top:8px"><b>To add:</b> my evaluation of the exercise and what I'd do next.</div>
+</div></section>
+
+<section class="band entry" id="cartesian"><div class="wrap">
+  <div class="ehead"><span class="no">Entry 2</span><h2>Cartesian motion system: a liquid transporter</h2><span class="meta">Assignment 1, Sep–Oct 2026<br>Team A2-07 "One"</span></div>
+  <p class="brief">A three-degree-of-freedom liquid transporter modelled on a medical-lab aspirator. It moves a syringe needle over a 96-well plate and draws and dispenses liquid between wells. In that kind of job, accuracy matters and the liquid can't be contaminated. The frame uses aluminium extrusion as both structure and linear guide, driven by stepper motors with belts and pulleys, plus custom 3D-printed mounts and gussets.</p>
+  <div class="kpis">
+    <div><b>3 DOF</b><span>Vertical gantry, horizontal carriage, syringe plunger</span></div>
+    <div><b>96-well</b><span>Plate held in a fixed, printed holder</span></div>
+    <div><b>Mounts and carriages</b><span>My design responsibility (Onshape)</span></div>
+    <div><b>Worked as intended</b><span>Demo day, Oct 22</span></div>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Concept</small>An automated pipette in miniature</h3>
+      <p>Lab liquid handlers move small volumes between wells precisely and without cross-contamination. Our version keeps the essentials: one needle, positioned by motion stages, and a syringe the machine itself draws and dispenses.</p>
+      <p>The three degrees of freedom:</p>
+      <ul style="margin:0 0 12px;padding-left:20px;max-width:60ch">
+        <li><strong>Vertical:</strong> two steppers at the base drive belts up the vertical extrusions to raise and lower the whole cross-rail, bringing the needle into and out of the wells.</li>
+        <li><strong>Horizontal:</strong> a belt-driven carriage moves the syringe left and right along the cross-rail, from well to well.</li>
+        <li><strong>Plunger:</strong> a stepper on the carriage drives a rack-and-pinion that pushes or pulls the syringe plunger to dispense or aspirate. This is our purpose-built end effector.</li>
+      </ul>
+    </div>
+    <figure><button class="shot" data-full="img/a1-cad.jpg"><img src="img/a1-cad.jpg" alt="Onshape assembly of the gantry: two vertical extrusions with base gussets and steppers, a cross-rail carrying the syringe carriage, on a base plate" loading="lazy"></button><figcaption>Full Onshape assembly (team model)</figcaption></figure>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>My role</small>Motor mounts, pulley mounts and carriages</h3>
+      <p>I designed the motor mounts and pulley mounts in Onshape. These are the printed parts that hold each stepper and idler pulley to the extrusions and set the belt paths for the motion stages. In the final iteration I also worked on the carriages. Beyond the parts, I helped refine the project concept, put the CAD assembly together, and build the prototype.</p>
+      <p>The motor mount is an L-bracket: a NEMA 17 face plate with the motor's four bolt holes and a central bore, on a base with slotted holes for fastening it down. The first version held the motor only by its face plate, so the motor body hung in the air. The final version extends the base so the motor sits on it, carrying its weight and keeping the assembly from tipping. The Z-axis pulley mount is a plate that bolts to the frame, with an arm holding the idler pulley's axle.</p>
+    </div>
+    <div>
+      <div class="g2">
+        <div><button class="shot" data-full="img/a1-mount-final.jpg"><img src="img/a1-mount-final.jpg" alt="Final motor mount in Onshape: L-bracket with NEMA 17 face plate and a slotted base" loading="lazy"></button><p class="lab">Final: the motor sits on the mount's base</p></div>
+        <div><button class="shot" data-full="img/a1-mount-v1.jpg"><img src="img/a1-mount-v1.jpg" alt="Earlier motor mount iteration shown with the stepper motor fitted" loading="lazy"></button><p class="lab">Earlier: the motor hung unsupported</p></div>
+      </div>
+      <figure style="margin:10px 0 0"><button class="shot" data-full="img/a1-pulley.jpg"><img src="img/a1-pulley.jpg" alt="Z-axis pulley mount in Onshape: clamp plate with an arm carrying the pulley axle hole" loading="lazy"></button><figcaption>Z-axis pulley mount (Onshape)</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Iteration</small>From first build to final machine</h3>
+      <p>We started with a single linear stage to prove the belt drive, then built the full machine. The first full build proved the motion, but testing showed what had to change:</p>
+      <ul style="margin:0 0 12px;padding-left:20px;max-width:60ch">
+        <li><strong>Motor mounts:</strong> redesigned to carry the motors' weight and sit flush on the platform, so the assembly wouldn't tip.</li>
+        <li><strong>Pulley mounts and mechanisms:</strong> several were revised during the build.</li>
+        <li><strong>Carriages:</strong> reworked alongside the new mounts in the final iteration.</li>
+        <li><strong>Plate holder (new):</strong> a printed holder that ties the two vertical extrusions together at the base, stiffening the frame and giving the well plate a fixed position under the needle.</li>
+      </ul>
+      <p>The extrusions were cut to length beforehand and screw into printed mounts and gussets, so the machine goes together quickly.</p>
+    </div>
+    <div class="g2">
+      <div style="grid-column:1/-1"><button class="shot" data-full="img/a1-stage1.jpg"><img src="img/a1-stage1.jpg" alt="First linear stage: aluminium extrusion with a printed stepper mount, idler pulley mount, belt and carriage" loading="lazy"></button><p class="lab">Starting point: a single linear stage</p></div>
+      <div><button class="shot" data-full="img/a1-v1side.jpg"><img src="img/a1-v1side.jpg" alt="First full build with green end effector and pink mounts, well plate loose on the base" loading="lazy"></button><p class="lab">First full build: well plate loose on the base</p></div>
+      <div><button class="shot" data-full="img/a1-v1top.jpg"><img src="img/a1-v1top.jpg" alt="First full build seen from above" loading="lazy"></button><p class="lab">First build, top view</p></div>
+      <div><button class="shot" data-full="img/a1-final.jpg"><img src="img/a1-final.jpg" alt="Final machine with top rail, blue plate holder and syringe over the plate" loading="lazy"></button><p class="lab">Final: plate holder and reworked mounts</p></div>
+      <div><button class="shot" data-full="img/a1-front.jpg"><img src="img/a1-front.jpg" alt="Final machine from the front, syringe needle in a well" loading="lazy"></button><p class="lab">Final, front view</p></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Result</small>Demo day</h3>
+      <p>The machine worked as intended at the project demonstration. It positioned the needle over the plate and transferred liquid between wells, with an Arduino driving the stepper motors.</p>
+    </div>
+    <figure>
+      <video controls muted playsinline preload="metadata" poster="img/a1-demo-poster.jpg" src="media/a1-demo.mp4" style="width:100%;border:1px solid var(--rule);background:#000"></video>
+      <figcaption>Demo run: the carriage moves between wells and the needle lowers into the plate</figcaption>
+      <div class="g2" style="margin-top:14px">
+        <div><button class="shot" data-full="img/a1-syringe.jpg"><img src="img/a1-syringe.jpg" alt="Close-up of the rack-and-pinion syringe end effector with the needle in a well" loading="lazy"></button><p class="lab">Rack-and-pinion syringe end effector</p></div>
+        <div><button class="shot" data-full="img/a1-side.jpg"><img src="img/a1-side.jpg" alt="Final machine at an angle with the needle lowered into the plate" loading="lazy"></button><p class="lab">Needle lowered into a well</p></div>
+      </div>
+    </figure>
+  </div>
+</div></section>
+
+<section class="band entry" id="mechanisms"><div class="wrap">
+  <div class="ehead"><span class="no">Entry 3</span><h2>Mechanisms: shipping-container door linkage</h2><span class="meta">Mechanisms homework, Nov 2026<br>Individual</span></div>
+  <p class="brief">A door and linkage for a standard ISO shipping container. The linkage swings the door between a vertical position on the end wall and a horizontal position on the roof without passing through the container body, and it's anchored to the container's side wall.</p>
+  <div class="kpis">
+    <div><b>20 ft ISO</b><span>Container, 6000 × 2600 mm side profile</span></div>
+    <div><b>2600 mm</b><span>Door length (100 mm thick)</span></div>
+    <div><b>1770 / 2100 mm</b><span>Link 1 / Link 2, centre to centre</span></div>
+    <div><b>Four-bar</b><span>Two-position graphical synthesis</span></div>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Synthesis</small>Two-position graphical synthesis in Math Illustrations</h3>
+      <p>I drew the container as a 60 × 26 unit rectangle (1 unit = 100 mm) with its origin at the bottom front corner. Then I defined both door positions: closed from (−1, 0) to (−1, 26) against the end wall, and open from (15, 27) to (41, 27) lying on the roof.</p>
+      <p>Each moving pivot has to stay the same distance from its ground pivot in both positions, so each ground pivot must lie on the perpendicular bisector of the line joining that door end's two positions. I placed the pivots where those bisectors cross the container's edges: <strong>N (0, 17.65)</strong> on the front edge for the lower door end and <strong>O (20.012, 26)</strong> on the top edge for the upper end. The link lengths then follow directly: NA = 17.68 and OB = 21.01 units.</p>
+      <p>To check it, I rebuilt the mechanism with fixed ground pivots, constant link lengths and a free door, and confirmed that it moves between the two positions.</p>
+    </div>
+    <figure><button class="shot" data-full="img/mech-mi.jpg"><img src="img/mech-mi.jpg" alt="Math Illustrations construction: container rectangle, closed and open door positions, ground pivots N and O, and link dimensions 17.68 and 21.01" loading="lazy"></button><figcaption>Completed mechanism in Math Illustrations, with ground pivots N and O and link lengths</figcaption></figure>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Geometry</small>From units to millimetres</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Element</th><th class="n">Synthesis (units)</th><th class="n">CAD (mm)</th></tr></thead>
+        <tbody>
+          <tr><td>Ground pivot N (Link 1)</td><td class="n">(0, 17.65)</td><td class="n">835 below top front corner</td></tr>
+          <tr><td>Ground pivot O (Link 2)</td><td class="n">(20.012, 26)</td><td class="n">2001 back along top edge</td></tr>
+          <tr><td>Link 1, N to door lower end</td><td class="n">17.68</td><td class="n">1770 (from 1768)</td></tr>
+          <tr><td>Link 2, O to door upper end</td><td class="n">21.01</td><td class="n">2100 (from 2101)</td></tr>
+          <tr><td>Door, between moving pivots</td><td class="n">26</td><td class="n">2600</td></tr>
+          <tr><td>Link section</td><td class="n">–</td><td class="n">100 × 20</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px">Both links have rounded ends with pivot holes. The door's pivot circles run along the centre of its 100 mm thickness. I rounded the link lengths to the nearest 10 mm to simplify the model.</p>
+    </div>
+    <div><h3><small>CAD</small>SolidWorks four-bar assembly</h3>
+      <p>The container is the fixed link. Concentric mates form the four pivots, and distance mates locate N and O on the side wall. The door is the coupler, so the whole assembly has one degree of freedom and is driven by dragging the door.</p>
+      <video controls muted loop playsinline preload="metadata" poster="img/mech-3.5.jpg" src="media/container-linkage.mp4" style="width:100%;border:1px solid var(--rule);background:#fff"></video>
+      <p style="font-size:13px;color:var(--mute);margin-top:8px">Door moving between the closed and open positions</p>
+    </div>
+  </div>
+  <div class="g3">
+    <figure><button class="shot" data-full="img/mech-0.5.jpg"><img src="img/mech-0.5.jpg" alt="Door vertical against the container end wall, links folded flat" loading="lazy"></button><figcaption>1. Closed: door vertical on the end wall</figcaption></figure>
+    <figure><button class="shot" data-full="img/mech-3.5.jpg"><img src="img/mech-3.5.jpg" alt="Door mid-swing above the container corner, both links raised" loading="lazy"></button><figcaption>2. Mid-swing: door clears the corner</figcaption></figure>
+    <figure><button class="shot" data-full="img/mech-6.5.jpg"><img src="img/mech-6.5.jpg" alt="Door lying across the roof with both links lowered" loading="lazy"></button><figcaption>3. Open: door across the roof</figcaption></figure>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Iteration</small>Getting it to move</h3>
+      <p>My first Math Illustrations model fixed the door's endpoints to coordinates, which locked the mechanism in place. Replacing them with movable endpoints, while keeping the ground pivots fixed and the link lengths constant, turned it into a working linkage that moved between both positions. In SolidWorks I adjusted the mates until I could operate the full four-bar by hand.</p>
+    </div>
+    <div><h3><small>Deviation</small>Open position is not quite flat</h3>
+      <p>In the CAD model the fully open door sits a few degrees off horizontal (about 3° by visual estimate), where the synthesis puts it exactly level on the roof. Possible contributors include rounding the link lengths, small differences between the theoretical and CAD pivot locations, and placing the door's pivots at the centre of its thickness rather than exactly matching the 2D geometry. The mechanism still demonstrates the intended opening and closing motion.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band entry" id="motor-speed-control"><div class="wrap">
+  <div class="ehead"><span class="no">Entry 4</span><h2>Motor speed control: moving a free-standing bar without tipping it</h2><span class="meta">Assignment 2, Nov–Dec 2026<br>Individual component</span></div>
+  <p class="brief">A 1 ft, 1 × 1 in 8020 aluminum bar stands unrestrained on a horizontal platform. The platform has to carry it 5–10 ft and back, stop to stop, in the shortest time possible, and the bar can't tip. No glue, fasteners or side supports are allowed. I derived the tipping limit by hand, checked it in a SolidWorks Motion model, designed a four-wheel cart and wheel size around a 240 rpm motor, and found the fastest velocity profile that stays stable.</p>
+  <div class="kpis">
+    <div><b>32.185 in/s²</b><span>Theoretical tipping acceleration (0.8175 m/s²)</span></div>
+    <div><b>≈ 0 lbf</b><span>Simulated front reaction at 32.185 in/s²</span></div>
+    <div><b>Ø 4.946 in</b><span>Wheel diameter for 240 rpm (125.63 mm)</span></div>
+    <div><b>8.00 s</b><span>Simulated 10 ft round trip at 30 in/s²</span></div>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Stage 1</small>Theoretical tipping acceleration</h3>
+      <p>Taking moments about the rear edge of the bar (the tipping pivot), the bar is on the verge of tipping when the inertial moment equals the restoring moment of its weight: <em>m·a·H/2 = m·g·b/2</em>.</p>
+      <p>That gives the stability condition <strong>|a| &lt; g·b/H</strong>. With b = 1 in, H = 12 in and g = 386.22 in/s², the limit is <strong>32.185 in/s²</strong> (0.8175 m/s²). The bar's mass cancels out, so the limit depends only on its aspect ratio.</p>
+    </div>
+    <figure><button class="shot" data-full="img/s1-fbd.jpg"><img src="img/s1-fbd.jpg" alt="Hand-drawn free-body diagram of the bar on the platform and the moment derivation" loading="lazy"></button><figcaption>Free-body diagram and derivation (hand calculation)</figcaption></figure>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Stage 2</small>Simplified SolidWorks assembly</h3>
+      <p>The assembly has three parts: a fixed floor, a 14 × 8 × 0.25 in platform constrained to horizontal motion, and the 1 × 1 × 12 in bar. I attached the bar with mates instead of contact forces to keep the model fast and numerically stable. Two coincident mates (8 and 10) on the front and rear edges of the bar report the reaction forces I used to detect tipping.</p>
+      <p>The Gruebler count shows 1 DOF and no redundant constraints, so the model isn't over-constrained.</p>
+    </div>
+    <figure><button class="shot" data-full="img/s2-cad.jpg"><img src="img/s2-cad.jpg" alt="SolidWorks assembly of the floor, platform and bar, with the degrees-of-freedom dialog showing 1 DOF" loading="lazy"></button><figcaption>Simplified assembly and DOF check</figcaption></figure>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Stage 3</small>Motion model: finding the tipping point</h3>
+      <p>A linear motor drove the platform at constant accelerations for 2 s with gravity on. As acceleration went up, the front reaction fell and the rear reaction rose. The bar reaches tipping when the front reaction hits zero, so it never has to actually fall over in the model.</p>
+      <div class="scroll"><table>
+        <thead><tr><th class="n">Acceleration (in/s²)</th><th class="n">Front reaction (lbf)</th><th class="n">Rear reaction (lbf)</th></tr></thead>
+        <tbody>
+          <tr><td class="n">20.000</td><td class="n">0.2220</td><td class="n">0.9496</td></tr>
+          <tr><td class="n">30.000</td><td class="n">0.0391</td><td class="n">1.1309</td></tr>
+          <tr><td class="n">32.185</td><td class="n">≈ 0</td><td class="n">≈ 1.171</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px">The front reaction reaches zero at the theoretical limit, so the simulation agrees with Stage 1. I chose 30 in/s² for every later stage to keep a margin below tipping.</p>
+    </div>
+    <figure>
+      <div class="g2">
+        <div><button class="shot" data-full="img/s3-f20.jpg"><img src="img/s3-f20.jpg" alt="Front reaction plot at 20 in/s²" loading="lazy"></button><p class="lab">Front, 20 in/s²</p></div>
+        <div><button class="shot" data-full="img/s3-r20.jpg"><img src="img/s3-r20.jpg" alt="Rear reaction plot at 20 in/s²" loading="lazy"></button><p class="lab">Rear, 20 in/s²</p></div>
+        <div><button class="shot" data-full="img/s3-f30.jpg"><img src="img/s3-f30.jpg" alt="Front reaction plot at 30 in/s²" loading="lazy"></button><p class="lab">Front, 30 in/s²</p></div>
+        <div><button class="shot" data-full="img/s3-r30.jpg"><img src="img/s3-r30.jpg" alt="Rear reaction plot at 30 in/s²" loading="lazy"></button><p class="lab">Rear, 30 in/s²</p></div>
+        <div><button class="shot" data-full="img/s3-f32.jpg"><img src="img/s3-f32.jpg" alt="Front reaction plot at 32.185 in/s²" loading="lazy"></button><p class="lab">Front, 32.185 in/s²</p></div>
+        <div><button class="shot" data-full="img/s3-r32.jpg"><img src="img/s3-r32.jpg" alt="Rear reaction plot at 32.185 in/s²" loading="lazy"></button><p class="lab">Rear, 32.185 in/s²</p></div>
+      </div>
+      <figcaption>Reaction forces at the front and rear edges of the bar (SolidWorks Motion)</figcaption>
+    </figure>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Stage 4</small>Concepts: three wheels or four</h3>
+      <p>I sketched a three-wheel and a four-wheel cart around the same Ø 4.946 in wheels. The three-wheel cart has fewer parts and is simpler to build, but its support is asymmetric, it has less lateral stability, and it's sensitive to where the load sits.</p>
+      <p>I chose <strong>four wheels</strong> for the wider, symmetric footprint, with the extrusion centred on the platform to spread the weight evenly. The trade-off is that it needs good wheel alignment and has more components.</p>
+    </div>
+    <figure><button class="shot" data-full="img/s4-sketches.jpg"><img src="img/s4-sketches.jpg" alt="Hand sketches comparing a four-wheel and a three-wheel cart, with side, top and front views of the selected design" loading="lazy"></button><figcaption>Concept sketches and selected layout: 14 × 8 in platform, 9 in wheelbase</figcaption></figure>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Stage 4</small>Four-wheel cart driven by a rotary motor</h3>
+      <p>I added four wheels to the Stage 2 assembly: tangent mates to the floor, 1:1 gear mates so all wheels turn together, and a rack-and-pinion mate linking wheel rotation to the cart's travel. A rotary motor on one wheel replaced the linear motor.</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Check run (2 s ramp)</th><th class="n">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Final wheel speed</td><td class="n">720 °/s</td></tr>
+          <tr><td>Linear acceleration, a = rα</td><td class="n">15.54 in/s²</td></tr>
+          <tr><td>Distance travelled</td><td class="n">31.08 in</td></tr>
+          <tr><td>Front / rear reaction</td><td class="n">0.303 / 0.868 lbf</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px">Both reactions stayed positive, which confirms the rotary drive moves the cart and keeps the bar stable. Bushings absorb the redundant wheel constraints, so these reactions are estimates.</p>
+    </div>
+    <figure>
+      <button class="shot" data-full="img/s4-cad.jpg"><img src="img/s4-cad.jpg" alt="SolidWorks four-wheel cart assembly on the floor with the motion study timeline" loading="lazy"></button>
+      <div class="g2" style="margin-top:10px">
+        <div><button class="shot" data-full="img/s4-front.jpg"><img src="img/s4-front.jpg" alt="Front reaction during the 2 second ramp" loading="lazy"></button><p class="lab">Front reaction</p></div>
+        <div><button class="shot" data-full="img/s4-rear.jpg"><img src="img/s4-rear.jpg" alt="Rear reaction during the 2 second ramp" loading="lazy"></button><p class="lab">Rear reaction</p></div>
+      </div>
+      <figcaption>Four-wheel assembly and reactions during the ramp test</figcaption>
+    </figure>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Stage 5</small>Optimal velocity profile and wheel size</h3>
+      <p>The fastest stop-to-stop move accelerates at the limit for half the distance and decelerates for the other half, giving a triangular velocity profile. For 120 in each way at 32.185 in/s², each half takes 1.931 s and peaks at 62.15 in/s, so the theoretical minimum round trip is <strong>7.724 s</strong>.</p>
+      <p>To reach that peak at the motor's 240 rpm (25.133 rad/s), the wheels need r = v/ω = <strong>2.473 in, Ø 4.946 in</strong>. At my working acceleration of 30 in/s², each half takes 2 s and peaks at 60 in/s, which needs 231.69 rpm (1390.11 °/s) at the motor. The round trip is 8 s.</p>
+    </div>
+    <figure>
+      <div class="g2">
+        <div><button class="shot" data-full="img/s5-calc1.jpg"><img src="img/s5-calc1.jpg" alt="Hand calculations for the optimal velocity profile and required wheel diameter" loading="lazy"></button><p class="lab">Velocity profile and wheel diameter</p></div>
+        <div><button class="shot" data-full="img/s5-calc2.jpg"><img src="img/s5-calc2.jpg" alt="Hand calculations for the motor angular velocity profile and the 30 in/s² case" loading="lazy"></button><p class="lab">Motor angular velocity</p></div>
+      </div>
+      <figcaption>Hand calculations</figcaption>
+    </figure>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Stage 5</small>Round-trip simulation: record time</h3>
+      <p>I applied the motor profile (0 → −1390.11 °/s at 2 s → 0 at 4 s → +1390.11 °/s at 6 s → 0 at 8 s) to the wheel model. The cart covered 120 in in 4 s and returned to its start at 8 s, peaking at 60 in/s with a near-constant ±30 in/s² acceleration.</p>
+      <p>The bar-edge reactions switched between 0.0395 and 1.1310 lbf as the acceleration changed direction, and neither ever reached zero, so the bar stayed below its tipping limit for the whole cycle.</p>
+      <div class="note"><strong>Simulated record time: 8.00 s</strong> for the 10 ft out-and-back.<br>
+      Why it makes sense: the round trip is slightly longer than the 7.724 s theoretical minimum because I used 30 in/s² instead of the maximum allowable 32.185 in/s². At the theoretical limit, one reaction force reaches zero, which marks the onset of tipping. At the lower acceleration, both reactions stay positive for the whole round trip. The extra 0.276 s is the price of that stability margin, a trade-off between minimum travel time and keeping the bar upright.</div>
+    </div>
+    <div>
+    <figure class="sheet" style="margin:0 0 14px">
+      <div class="head">
+        <div><div class="cap">Simulated record time, 10 ft out and back</div><div class="big">8.00 s</div></div>
+        <div class="cap">Theoretical minimum 7.724 s</div>
+      </div>
+      <div class="fig"><svg id="vp" role="img" aria-label="Velocity profile of the cart: triangular profile peaking at 60 inches per second at 2 seconds, reversing to minus 60 at 6 seconds, ending at rest at 8 seconds; theoretical limit profile dashed, peaking at 62.15 inches per second."></svg></div>
+      <div class="legend"><span><i></i>Run profile, a = 30 in/s²</span><span><i class="d"></i>Tipping-limit profile, a = 32.185 in/s²</span></div>
+    </figure>
+    <figure>
+      <button class="shot" data-full="img/s5-input.jpg"><img src="img/s5-input.jpg" alt="SolidWorks function builder showing the motor angular velocity input points" loading="lazy"></button>
+      <div class="g2" style="margin-top:10px">
+        <div><button class="shot" data-full="img/s5-disp.jpg"><img src="img/s5-disp.jpg" alt="Linear displacement of the cart over 8 seconds" loading="lazy"></button><p class="lab">Displacement</p></div>
+        <div><button class="shot" data-full="img/s5-vel.jpg"><img src="img/s5-vel.jpg" alt="Linear velocity of the cart over 8 seconds" loading="lazy"></button><p class="lab">Velocity</p></div>
+        <div><button class="shot" data-full="img/s5-acc.jpg"><img src="img/s5-acc.jpg" alt="Linear acceleration of the cart over 8 seconds" loading="lazy"></button><p class="lab">Acceleration</p></div>
+        <div><button class="shot" data-full="img/s5-front.jpg"><img src="img/s5-front.jpg" alt="Front reaction force during the round trip" loading="lazy"></button><p class="lab">Front reaction</p></div>
+      </div>
+      <figcaption>Motor input and the cart's response over the round trip</figcaption>
+    </figure>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div><h3><small>Team component</small>Prototype and class trials</h3>
+      <p>Our team built a four-wheel cart: a plywood chassis with 3D-printed wheels and axle supports. A 12 V DC gear motor drives the rear axle through a timing belt, and an Arduino UNO with a motor driver board runs the proportional speed control that sets the velocity profile.</p>
+      <p><strong>Result:</strong> the cart completed the out-and-back run successfully with the bar standing at the end. To keep the bar stable on the real cart, we had to lower the acceleration to 0.5 m/s² (about 19.7 in/s²), well below the 30 in/s² used in my motion model.</p>
+      <p style="margin-top:12px"><strong>Layout:</strong> the concept put the motor and belt drive at one axle and the Arduino and motor driver along the chassis, with the bar standing near the middle of an 11.75 × 5 in base.</p>
+      <div class="g2" style="margin-top:10px">
+        <div><button class="shot" data-full="img/cart-sketch.jpg"><img src="img/cart-sketch.jpg" alt="Hand-drawn isometric and top views of the cart: wheels, wheel brackets, rods, motor, pulley, motor driver and Arduino labelled" loading="lazy"></button><p class="lab">Team concept sketch: isometric and top views (drawn by a teammate)</p></div>
+        <div><button class="shot" data-full="img/cart-layout.jpg"><img src="img/cart-layout.jpg" alt="Components laid out on the plywood base before assembly, with the bar position marked and base dimensions 11.75 by 5 inches" loading="lazy"></button><p class="lab">Component layout on the base, bar position marked</p></div>
+      </div>
+    </div>
+    <figure>
+      <video controls muted playsinline preload="metadata" poster="img/cart-poster.jpg" src="media/cart-demo.mp4" style="width:100%;border:1px solid var(--rule);background:#000"></video>
+      <figcaption>Successful run: the cart carries the bar out and back without tipping it</figcaption>
+      <div class="g2" style="margin-top:14px">
+        <div><button class="shot" data-full="img/cart-top.jpg"><img src="img/cart-top.jpg" alt="Top view of the cart: plywood chassis, four 3D-printed wheels, DC gear motor with belt drive to the rear axle, Arduino UNO and motor driver" loading="lazy"></button><p class="lab">Top view: belt drive, Arduino and driver</p></div>
+        <div><button class="shot" data-full="img/cart-angle.jpg"><img src="img/cart-angle.jpg" alt="Angled view of the finished cart on the floor" loading="lazy"></button><p class="lab">The finished cart</p></div>
+      </div>
+    </figure>
+  </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.about h2{font-size:28px;margin-bottom:10px}
+.about p{margin:0;max-width:60ch;color:var(--mute)}
+footer{border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(10,12,15,.85)}
+dialog img{max-width:96vw;max-height:88vh;background:#fff}
+dialog button{margin-top:8px;font:600 15px Inter;background:#fff;color:#111;border:0;padding:12px 18px;min-height:44px;cursor:pointer}
+</style>
+<section class="band entry" id="about"><div class="wrap about">
+  <div><h2>About</h2><p>I'm a mechanical engineering student at Boston University, focused on aerospace, UAVs and autonomous systems. I'm interested in mechanical design and CAD, and in turning analysis into hardware that works.</p></div>
+  <div><p>Sources: all figures, calculations and simulation results are my own work from the ME 360 assignments listed. Bar geometry is from the 8020 1010 profile specification.</p></div>
+</div></section>
+<footer class="band" style="padding-block:20px"><div class="wrap">Ishaan Jain · ME 360 Electromechanical Design · Boston University · Fall 2026</div></footer>
+
+<dialog id="lb"><img id="lbi" alt=""><div><button id="lbc">Close</button></div></dialog>
+
+<script>
+{
+const s=document.getElementById('vp');
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const narrow=W<520,pl=narrow?34:46,pr=12,pt=14,pb=30;
+  const x=t=>pl+(t/8.4)*(W-pl-pr), y=v=>pt+(1-(v+70)/140)*(H-pt-pb);
+  const ink=css('--ink')||'#16181b',mute=css('--mute')||'#5d636b',rule=css('--rule')||'#d5d7da',blue=css('--blue')||'#1d4ed8';
+  let g='';
+  [-60,-30,0,30,60].forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v?rule:ink}" stroke-width="${v?1:1.2}"/>`;g+=`<text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="${mute}">${v}</text>`});
+  (narrow?[0,2,4,6,8]:[0,1,2,3,4,5,6,7,8]).forEach(t=>{g+=`<text x="${x(t)}" y="${H-10}" text-anchor="middle" font-size="12" fill="${mute}">${t}${t===8?' s':''}</text>`});
+  g+=`<text x="${pl+4}" y="${pt+10}" font-size="12" fill="${mute}">in/s</text>`;
+  const th=[[0,0],[1.931,62.15],[3.862,0],[5.793,-62.15],[7.724,0]].map(p=>x(p[0])+','+y(p[1])).join(' ');
+  g+=`<polyline points="${th}" fill="none" stroke="${mute}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  const run=[[0,0],[2,60],[4,0],[6,-60],[8,0]];
+  g+=`<polygon points="${run.map(p=>x(p[0])+','+y(p[1])).join(' ')}" fill="${blue}" fill-opacity=".10"/>`;
+  g+=`<polyline points="${run.map(p=>x(p[0])+','+y(p[1])).join(' ')}" fill="none" stroke="${blue}" stroke-width="3" stroke-linejoin="round"/>`;
+  [[2,60,'60 in/s'],[6,-60,'−60 in/s']].forEach(([t,v,l])=>{g+=`<circle cx="${x(t)}" cy="${y(v)}" r="4" fill="${blue}"/><text x="${x(t)+8}" y="${y(v)+(v>0?14:-6)}" font-size="12" font-weight="600" fill="${blue}">${l}</text>`});
+  if(!narrow){g+=`<text x="${x(1)}" y="${y(30)-10}" text-anchor="middle" font-size="12" fill="${ink}">+a</text><text x="${x(3)}" y="${y(30)-10}" text-anchor="middle" font-size="12" fill="${ink}">−a</text>`;
+    g+=`<text x="${x(2)}" y="${y(0)+16}" text-anchor="middle" font-size="12" fill="${mute}">out 120 in</text><text x="${x(6)}" y="${y(0)-8}" text-anchor="middle" font-size="12" fill="${mute}">back 120 in</text>`}
+  s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{lbi.src=b.dataset.full;lbi.alt=b.querySelector('img').alt;try{lb.showModal()}catch(e){lb.setAttribute('open','')}}));
+document.getElementById('lbc').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+}
+</script>
+</body>
+</html>
