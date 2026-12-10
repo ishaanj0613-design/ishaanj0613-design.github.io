@@ -238,14 +238,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div><b>20 ft ISO</b><span>Container, 6000 × 2600 mm side profile</span></div>
     <div><b>2600 mm</b><span>Door length (100 mm thick)</span></div>
     <div><b>1770 / 2100 mm</b><span>Link 1 / Link 2, centre to centre</span></div>
-    <div><b>Four-bar</b><span>Two-position graphical synthesis</span></div>
+    <div><b>Four-bar</b><span>Pivots found by drawing the start and finish positions</span></div>
   </div>
 
   <div class="stage">
-    <div><h3><small>Synthesis</small>Two-position graphical synthesis in Math Illustrations</h3>
-      <p>I drew the container as a 60 × 26 unit rectangle (1 unit = 100 mm) with its origin at the bottom front corner. Then I defined both door positions: closed from (−1, 0) to (−1, 26) against the end wall, and open from (15, 27) to (41, 27) lying on the roof.</p>
-      <p>Each moving pivot has to stay the same distance from its ground pivot in both positions, so each ground pivot must lie on the perpendicular bisector of the line joining that door end's two positions. I placed the pivots where those bisectors cross the container's edges: <strong>N (0, 17.65)</strong> on the front edge for the lower door end and <strong>O (20.012, 26)</strong> on the top edge for the upper end. The link lengths then follow directly: NA = 17.68 and OB = 21.01 units.</p>
-      <p>To check it, I rebuilt the mechanism with fixed ground pivots, constant link lengths and a free door, and confirmed that it moves between the two positions.</p>
+    <div><h3><small>Design method</small>Finding where the pivots go</h3>
+      <p>I knew where the door had to start (standing against the end wall) and where it had to finish (lying on the roof). The question was where to put the two pivots so the links would carry it from one position to the other.</p>
+      <p>Each link swings in a circle around its pivot, so the end of a link is always the same distance from its pivot. For each end of the door, I drew both positions in Math Illustrations, connected them, and drew the line of points that sit the same distance from both. Any pivot on that line works, so I put each pivot where its line meets the container's side wall: <strong>N</strong> on the front edge and <strong>O</strong> on the top edge. Measuring from each pivot to its end of the door gave the two link lengths.</p>
+      <p>Because this method only uses the start and finish positions, I rebuilt the mechanism with the pivots fixed and the links at constant length to check that it actually moves smoothly between the two.</p>
     </div>
     <figure><button class="shot" data-full="img/mech-mi.jpg"><img src="img/mech-mi.jpg" alt="Math Illustrations construction: container rectangle, closed and open door positions, ground pivots N and O, and link dimensions 17.68 and 21.01" loading="lazy"></button><figcaption>Completed mechanism in Math Illustrations, with ground pivots N and O and link lengths</figcaption></figure>
   </div>
@@ -282,12 +282,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <p>My first Math Illustrations model fixed the door's endpoints to coordinates, which locked the mechanism in place. Replacing them with movable endpoints, while keeping the ground pivots fixed and the link lengths constant, turned it into a working linkage that moved between both positions. In SolidWorks I adjusted the mates until I could operate the full four-bar by hand.</p>
     </div>
     <div><h3><small>Deviation</small>Open position is not quite flat</h3>
-      <p>In the CAD model the fully open door sits a few degrees off horizontal (about 3° by visual estimate), where the synthesis puts it exactly level on the roof. Possible contributors include rounding the link lengths, small differences between the theoretical and CAD pivot locations, and placing the door's pivots at the centre of its thickness rather than exactly matching the 2D geometry. The mechanism still demonstrates the intended opening and closing motion.</p>
+      <p>In the CAD model the fully open door sits a few degrees off horizontal (about 3° by visual estimate), where the drawing puts it exactly level on the roof. Possible contributors include rounding the link lengths, small differences between the theoretical and CAD pivot locations, and placing the door's pivots at the centre of its thickness rather than exactly matching the 2D geometry. The mechanism still demonstrates the intended opening and closing motion.</p>
     </div>
   </div>
   <div class="stage">
     <div><h3><small>Evaluation</small>What I learned and what didn't go to plan</h3>
-      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>Two-position graphical synthesis found the pivot locations directly, without trial and error, and the four-bar moves the door between both positions without passing through the container.</li><li>Getting the Math Illustrations model to move taught me the difference between constraining the door's endpoints and constraining the links: the mechanism only worked once the endpoints were free.</li><li>In the CAD model the open door sits about 3° off flat. Two-position synthesis only guarantees the two end poses, not where the assembly stops when the door is dragged by hand.</li></ul>
+      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>Drawing the start and finish positions found the pivot locations directly, without trial and error, and the linkage moves the door between both positions without passing through the container.</li><li>Getting the Math Illustrations model to move taught me the difference between constraining the door's endpoints and constraining the links: the mechanism only worked once the endpoints were free.</li><li>In the CAD model the open door sits about 3° off flat. The method only fixes the start and finish positions; it doesn't control where the door stops when it's dragged by hand in the model.</li></ul>
     </div>
     <div><h3><small>Future work</small>What I'd do next</h3>
       <ul style="margin:0;padding-left:20px;max-width:60ch"><li>Add a hard stop at the open position so the door always lands flat on the roof.</li><li>Run a motion study across the full swing to check clearance and the loads on the links for a full-size 2600 mm door.</li></ul>
