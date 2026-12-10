@@ -141,7 +141,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
     <figure><button class="shot" data-full="img/plotter.jpg"><img src="img/plotter.jpg" alt="Three-axis plotter with a pen carriage above a clipped sheet of paper showing a square with an X drawn through it" loading="lazy"></button><figcaption>The finished drawing on the plotter bed</figcaption></figure>
   </div>
-  <div class="pending" style="margin-top:8px"><b>To add:</b> my evaluation of the exercise and what I'd do next.</div>
+  <div class="stage">
+    <div><h3><small>Evaluation</small>What I learned and what didn't go to plan</h3>
+      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>I learned how to write G-code and drive a machine with it, the same way 3D printers and CNC machines are controlled.</li><li>At times it was hard to tell which direction was positive or negative on each axis, so some moves went the opposite way to what I expected.</li><li>I learned that translating the plotter to the right position matters as much as the drawing commands themselves.</li></ul>
+    </div>
+    <div><h3><small>Future work</small>What I'd do next</h3>
+      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>Check and mark each axis's positive direction on the machine before writing the program.</li><li>Generate G-code from a drawing with a tool like F-Engrave instead of writing every move by hand.</li></ul>
+    </div>
+  </div>
 </div></section>
 
 <section class="band entry" id="cartesian"><div class="wrap">
@@ -214,6 +221,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       </div>
     </figure>
   </div>
+  <div class="stage">
+    <div><h3><small>Evaluation</small>What I learned and what didn't go to plan</h3>
+      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>The machine worked as intended on demo day, moving the needle over the plate and transferring liquid between wells.</li><li>Redesigning the motor mount so the motor sat on its base, instead of hanging off the face plate, carried the motor's weight and kept the frame from tipping.</li><li>Adding the plate holder stiffened the frame and gave the well plate a fixed position, which matters for repeatable positioning.</li><li>With the plate fixed, the needle moves in one vertical plane, so it can only reach one row of wells. We also set a ±0.5 mm accuracy target but never measured it.</li></ul>
+    </div>
+    <div><h3><small>Future work</small>What I'd do next</h3>
+      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>Add a front-to-back axis (or move the plate) so the needle can reach all 96 wells.</li><li>Measure the actual positioning accuracy against the ±0.5 mm target.</li></ul>
+    </div>
+  </div>
 </div></section>
 
 <section class="band entry" id="mechanisms"><div class="wrap">
@@ -268,6 +283,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
     <div><h3><small>Deviation</small>Open position is not quite flat</h3>
       <p>In the CAD model the fully open door sits a few degrees off horizontal (about 3° by visual estimate), where the synthesis puts it exactly level on the roof. Possible contributors include rounding the link lengths, small differences between the theoretical and CAD pivot locations, and placing the door's pivots at the centre of its thickness rather than exactly matching the 2D geometry. The mechanism still demonstrates the intended opening and closing motion.</p>
+    </div>
+  </div>
+  <div class="stage">
+    <div><h3><small>Evaluation</small>What I learned and what didn't go to plan</h3>
+      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>Two-position graphical synthesis found the pivot locations directly, without trial and error, and the four-bar moves the door between both positions without passing through the container.</li><li>Getting the Math Illustrations model to move taught me the difference between constraining the door's endpoints and constraining the links: the mechanism only worked once the endpoints were free.</li><li>In the CAD model the open door sits about 3° off flat. Two-position synthesis only guarantees the two end poses, not where the assembly stops when the door is dragged by hand.</li></ul>
+    </div>
+    <div><h3><small>Future work</small>What I'd do next</h3>
+      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>Add a hard stop at the open position so the door always lands flat on the roof.</li><li>Run a motion study across the full swing to check clearance and the loads on the links for a full-size 2600 mm door.</li></ul>
     </div>
   </div>
 </div></section>
@@ -417,6 +440,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <div><button class="shot" data-full="img/cart-angle.jpg"><img src="img/cart-angle.jpg" alt="Angled view of the finished cart on the floor" loading="lazy"></button><p class="lab">The finished cart</p></div>
       </div>
     </figure>
+  </div>
+  <div class="stage">
+    <div><h3><small>Evaluation</small>What I learned and what didn't go to plan</h3>
+      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>My simulation predicted the bar would stay upright with a 30 in/s² acceleration and a 60 in/s peak speed, but the real cart only stayed stable with its speed capped at 0.5 m/s (about 19.7 in/s).</li><li>The gap is probably due to several factors the model leaves out: the real acceleration isn't the clean, constant value in the model; the belt can slip; the floor isn't perfectly even; and the printed wheels aren't perfectly round.</li></ul>
+    </div>
+    <div><h3><small>Future work</small>What I'd do next</h3>
+      <ul style="margin:0;padding-left:20px;max-width:60ch"><li>Add the real-world effects to the model (belt slip, wheel runout, a realistic acceleration profile) so it predicts a safe speed closer to what worked.</li><li>Smooth the velocity profile and tune the controller so the cart can run faster without tipping the bar.</li></ul>
+    </div>
   </div>
 </div></section>
 
